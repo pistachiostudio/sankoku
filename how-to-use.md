@@ -20,7 +20,7 @@
 # 1. Homebrew経由で必要なツールをインストール
 brew install make node
 
-# 2. VSSをダウンロード（Apple Silicon。Intel Mac は make setup-mac-intel）
+# 2. VSSをダウンロード（Apple Silicon のみ。Intel Mac 向けのバイナリは配布されていない）
 make setup-mac
 ```
 
@@ -55,11 +55,10 @@ make setup-win
 |----------|------|--------|
 | `make setup` | VSSをダウンロード | Linux |
 | `make setup-mac` | VSSをダウンロード | macOS（Apple Silicon） |
-| `make setup-mac-intel` | VSSをダウンロード | macOS（Intel） |
 | `make setup-win` | VSSをダウンロード | Windows |
 | `make clean` | VSSの関連ファイルを削除 | 全OS |
 
-VSS のバージョンは `Makefile` の `VSS_VERSION` で固定しています（CI も同じ版を使います）。上げるときは `VSS_VERSION` と `VSS_SHA256_LINUX_AMD64` を一緒に更新してください。
+VSS のバージョンは `Makefile` の `VSS_VERSION` で固定しています（CI も同じ版を使います）。上げるときは `VSS_VERSION` と `VSS_SHA256_*`（Linux / macOS / Windows の 3 つ）を一緒に更新してください。`make setup*` はダウンロードしたアーカイブの SHA256 を検証してから、VSS 本体だけを取り出します。
 
 ### ビルド
 

@@ -20,7 +20,7 @@ Windows / Linux・macOS でターゲット名が違う。OS に合わせて選�
 
 | 目的 | Windows | Linux / macOS |
 |---|---|---|
-| VSS 取得（初回のみ） | `make setup-win` | `make setup`（Intel Mac は `setup-mac-intel`、Apple Silicon は `setup-mac`） |
+| VSS 取得（初回のみ） | `make setup-win` | `make setup`（Apple Silicon Mac は `setup-mac`。Intel Mac 向けは配布されていない） |
 | 生成 JSON の更新のみ | `make generate` | `make generate` |
 | ビルド（`generate` → `vss build`、出力は `dist/`） | `make build-win` | `make build` |
 | 開発サーバー（http://localhost:8080） | `make serve-win` | `make serve` |
@@ -58,6 +58,10 @@ Windows / Linux・macOS でターゲット名が違う。OS に合わせて選�
 
 - ルート直下だけでなく、**リポジトリ内のすべての `.md` がページ化されうる**。公開したくない `.md`（`README.md`、`AGENTS.md`、`how-to-use.md`、`INFO-message.md` など）は `vss.toml` の `ignore_files` に列挙する。**新しい非公開 `.md` を足したら必ず追加する。**
 - VSS v0.21.0 から `.` 始まりのディレクトリ（`.claude/`、`.github/` など）の `.md` は自動でページ化されなくなった。そのため `.claude/skills/**/SKILL.md` は `ignore_files` に書かなくてよい（以前は HTML になった前例がある）。また v0.21.0 以降はシンボリックリンクがビルド対象外なので、入力ファイルは通常のファイルとして置く。
+- **VSS の版は `Makefile` の `VSS_VERSION` で固定している**（今は `v2026.12.0`）。0.22.0 のあとは日付の版（`v2026.10.0` など）になった。上げるときは `VSS_VERSION` と 3 つの `VSS_SHA256_*`（Linux / macOS / Windows）を一緒に更新し、旧版と新版の `dist/` を `diff -r` で比べる。
+  - 2026.x のアーカイブには本体のほかに `LICENSE` と `THIRD_PARTY_NOTICES.md` が入っている。ルートに展開すると `THIRD_PARTY_NOTICES.md` がページになるので、`make setup*` は本体だけを取り出す。
+  - v2026.10.1 から `vss build` / `vss serve` が `dist/.gitignore`（中身は `*`）を作る。Pages のアーティファクトに入らないよう `make build` / `make build-win` が消している。
+  - 0.22.0 から、`static/` の隠しファイル（`.` 始まり）は `.well-known/` 以外 `dist/` にコピーされない。`static/slides/.processed_images.json` も公開されなくなった（resize-images 用の記録なので問題ない）。
 - **Windows の VSS はパス区切りが `\`**。サブディレクトリ内のファイルを除外するときは `/` 版と `\\` 版の**両方**を書く（Windows では `\\` 版、Linux の CI では `/` 版が効く）。
 - `make build` 後は `dist/` 内の `*.html` を確認する。あるべきものは `index.html` `log.html` `climb_game.html` `bio/*.html` だけ。`AGENTS.html` `README.html` `SKILL.html` があれば除外漏れ。
 - `static/sitemap.xml` は**手書き**（自動生成ではない）。ページを増やしたら手で追記する。
