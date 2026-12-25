@@ -2,19 +2,25 @@
 """
 画像を一括でリサイズするスクリプト
 横幅2000ピクセルにリサイズし、品質を85%に設定してファイルサイズを削減
+トップの一覧で使う縮小版（横幅500ピクセル）も static/slides/thumbs/ に作る
 処理済み画像は記録ファイルで管理し、二重処理を防ぐ
 """
 import os
 import json
+import hashlib
 from pathlib import Path
 from datetime import datetime
-from PIL import Image
+from PIL import Image, ImageOps
 
 # 設定
 MAX_WIDTH = 2000
 QUALITY = 85
 INPUT_DIR = Path("static/slides")
-BACKUP_DIR = Path("static/slides/originals")
+# static/ の中に置くと公開されてしまうので、外に置く
+BACKUP_DIR = Path("slides-originals")
+THUMB_WIDTH = 500
+THUMB_QUALITY = 80
+THUMB_DIR = INPUT_DIR / "thumbs"
 PROCESSED_FILE = INPUT_DIR / ".processed_images.json"
 
 def load_processed_images():
@@ -108,6 +114,29 @@ def resize_image(image_path, max_width=MAX_WIDTH, quality=QUALITY, processed_dat
         print(f"エラー: {image_path.name} - {e}")
         return False, processed_data
 
+def make_thumbnail(image_path, processed_data):
+    """一覧用の縮小版を作る。画像の中身が変わっていなければ何もしない"""
+    digest = hashlib.sha256(image_path.read_bytes()).hexdigest()
+    record = processed_data.setdefault(image_path.name, {})
+    thumb_path = THUMB_DIR / image_path.name
+    if thumb_path.exists() and record.get('thumb_source_sha256') == digest:
+        return False
+
+    THUMB_DIR.mkdir(parents=True, exist_ok=True)
+    with Image.open(image_path) as img:
+        icc_profile = img.info.get('icc_profile')
+        thumb = ImageOps.exif_transpose(img)
+        thumb.thumbnail((THUMB_WIDTH, thumb.height), Image.Resampling.LANCZOS)
+        options = {'optimize': True}
+        if icc_profile:
+            options['icc_profile'] = icc_profile
+        if image_path.suffix.lower() in ['.jpg', '.jpeg']:
+            thumb.convert('RGB').save(thumb_path, 'JPEG', quality=THUMB_QUALITY, **options)
+        else:
+            thumb.save(thumb_path, **options)
+    record['thumb_source_sha256'] = digest
+    return True
+
 def main():
     """メイン処理"""
     if not INPUT_DIR.exists():
@@ -134,6 +163,7 @@ def main():
 
     processed = 0
     skipped = 0
+    thumbs = 0
     for image_file in sorted(image_files):
         result, processed_data = resize_image(image_file, processed_data=processed_data)
         if result:
@@ -142,6 +172,11 @@ def main():
             # 処理済みでスキップされた場合もカウント
             if is_already_processed(image_file, processed_data):
                 skipped += 1
+        try:
+            if make_thumbnail(image_file, processed_data):
+                thumbs += 1
+        except Exception as e:
+            print(f"エラー: {image_file.name} の縮小版を作れませんでした - {e}")
 
     # 処理済みデータを保存
     save_processed_images(processed_data)
@@ -149,6 +184,7 @@ def main():
     print(f"\n=== 完了 ===")
     print(f"処理済み: {processed}枚")
     print(f"スキップ: {skipped}枚")
+    print(f"一覧用の縮小版を作成: {thumbs}枚")
     if processed > 0:
         print(f"バックアップ: {BACKUP_DIR}")
     print(f"処理記録: {PROCESSED_FILE}")

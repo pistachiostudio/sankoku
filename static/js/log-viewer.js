@@ -388,6 +388,38 @@ function showInList(logId) {
 // ============================================
 // GPX Functions
 // ============================================
+// GPSの標高は数m単位で揺れるので、この値(m)以上の上り下りだけを登りの区切りとみなす
+const ELEVATION_NOISE_THRESHOLD = 10;
+
+// 獲得標高: 谷から山までの高さを合計する。閾値未満の揺れは数えない
+function calculateElevationGain(elevations) {
+    if (elevations.length === 0) return 0;
+
+    let gain = 0;
+    let climbing = false;
+    let low = elevations[0];
+    let high = elevations[0];
+
+    elevations.forEach(ele => {
+        if (climbing) {
+            if (ele > high) {
+                high = ele;
+            } else if (high - ele >= ELEVATION_NOISE_THRESHOLD) {
+                gain += high - low;
+                climbing = false;
+                low = ele;
+            }
+        } else if (ele < low) {
+            low = ele;
+        } else if (ele - low >= ELEVATION_NOISE_THRESHOLD) {
+            climbing = true;
+            high = ele;
+        }
+    });
+
+    return climbing ? gain + (high - low) : gain;
+}
+
 function parseGPX(gpxText) {
     const parser = new DOMParser();
     const gpx = parser.parseFromString(gpxText, 'text/xml');
@@ -395,7 +427,6 @@ function parseGPX(gpxText) {
     const trackpoints = gpx.querySelectorAll('trkpt');
     const points = [];
     let totalDistance = 0;
-    let totalElevationGain = 0;
     let maxElevation = -Infinity;
     let minElevation = Infinity;
     let startTime = null;
@@ -421,9 +452,6 @@ function parseGPX(gpxText) {
         if (prevPoint) {
             const dist = calculateDistance(prevPoint.lat, prevPoint.lon, lat, lon);
             totalDistance += dist;
-
-            const elevDiff = ele - prevPoint.ele;
-            if (elevDiff > 0) totalElevationGain += elevDiff;
         }
 
         points.push({ lat, lon, ele, time, distance: totalDistance });
@@ -434,7 +462,7 @@ function parseGPX(gpxText) {
         points,
         stats: {
             distance: totalDistance,
-            elevationGain: totalElevationGain,
+            elevationGain: calculateElevationGain(points.map(p => p.ele)),
             maxElevation,
             minElevation,
             startTime,

@@ -379,8 +379,12 @@ $$\   $$ |$$ |  $$ |$$ |\$$$ |$$ |\$$\  $$ |  $$ |$$ |\$$\  $$ |  $$ |
                     // 過去のイベントを除外
                     events = events.filter(function(evt) {
                         if (isTBDEvent(evt)) return true;
-                        return new Date(evt.date + 'T00:00:00') > now;
+                        // 当日いっぱいは表示する
+                        return new Date(evt.date + 'T23:59:59') > now;
                     });
+
+                    // 予定がひとつも無いときは「未定」として表示
+                    if (events.length === 0) { events = [{ date: 'TBD' }]; }
 
                     // TBDイベントは、他に表示するイベントが無い場合のみ表示
                     var hasConcreteEvent = events.some(function(evt) { return !isTBDEvent(evt); });
@@ -436,6 +440,9 @@ $$\   $$ |$$ |  $$ |$$ |\$$$ |$$ |\$$\  $$ |  $$ |$$ |\$$\  $$ |  $$ |
                                 '<div class="countdown-sep">:</div>' +
                                 '<div class="countdown-box"><span class="countdown-num" id="cd-s' + i + '">00</span><span class="countdown-unit">SEC</span></div>' +
                                 '</div>';
+                            if (eventDate <= now) {
+                                html += '<div class="countdown-tbd">[ TODAY! ]</div>';
+                            }
                             timers.push({ eventDate: eventDate, idx: i });
                         }
 

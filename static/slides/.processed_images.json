@@ -1,125 +1,142 @@
 {
   "main12.JPG": {
-    "processed_at": "2026-02-17T15:54:34.416217",
+    "processed_at": "2026-12-25T14:43:32.739741",
     "original_width": 2000,
     "skipped": true,
-    "mtime": 1769412980.1636722
+    "mtime": 1798209440.408657,
+    "thumb_source_sha256": "6f71247f2c555d7feb38e4f4db5e64dbe1cf32140b07fc1205488d698f7e637d"
   },
   "R0004604.JPG": {
-    "processed_at": "2026-02-17T15:54:34.409740",
+    "processed_at": "2026-12-25T14:43:32.478644",
     "original_width": 2000,
     "skipped": true,
-    "mtime": 1769412980.1454406
+    "mtime": 1798209440.396657,
+    "thumb_source_sha256": "9da1681f809e2947a456c00c20066dbf06e9d5a391cd1bddfe4f67991175df54"
   },
   "R0006458.JPG": {
-    "processed_at": "2026-02-17T15:54:34.411160",
+    "processed_at": "2026-12-25T14:43:32.504346",
     "original_width": 2000,
     "skipped": true,
-    "mtime": 1769412980.1493096
+    "mtime": 1798209440.396657,
+    "thumb_source_sha256": "1fbe705cd073ded2aa8cc267382d641f6e06a5aebf1674ecd7c9d2f3280c7915"
   },
   "R0006460.JPG": {
-    "processed_at": "2026-02-17T15:54:34.411754",
+    "processed_at": "2026-12-25T14:43:32.529569",
     "original_width": 2000,
     "skipped": true,
-    "mtime": 1769412980.150431
+    "mtime": 1798209440.396657,
+    "thumb_source_sha256": "e6186ea844fd0082d82cb5bb99e6ab519ec5cc18c6f0931e60f4dc93eccd5a69"
   },
   "R0006518.JPG": {
-    "processed_at": "2026-02-17T15:54:34.412375",
+    "processed_at": "2026-12-25T14:43:32.556338",
     "original_width": 2000,
     "skipped": true,
-    "mtime": 1769412980.1517167
+    "mtime": 1798209440.400657,
+    "thumb_source_sha256": "244d4560a46eab957f7dc65f761cbea05022972a26b40b2b8605ce75f94fcd82"
   },
   "R0006536.JPG": {
-    "processed_at": "2026-02-17T15:54:34.412958",
+    "processed_at": "2026-12-25T14:43:32.583576",
     "original_width": 2000,
     "skipped": true,
-    "mtime": 1769412980.153002
+    "mtime": 1798209440.400657,
+    "thumb_source_sha256": "ef51af5fec3830dd97b876e1da610397de40eb5a7071c79871bc18ddb9b67278"
   },
   "R0006553.JPG": {
-    "processed_at": "2026-02-17T15:54:34.413420",
+    "processed_at": "2026-12-25T14:43:32.612935",
     "original_width": 2000,
     "skipped": true,
-    "mtime": 1769412980.1543972
+    "mtime": 1798209440.400657,
+    "thumb_source_sha256": "65dca525a4972d24c573cd734804affcfade99fa2242ca66a17b837c3d88b932"
   },
   "R0006655.JPG": {
-    "processed_at": "2026-02-17T15:54:34.413947",
+    "processed_at": "2026-12-25T14:43:32.636583",
     "original_width": 2000,
     "skipped": true,
-    "mtime": 1769412980.1572447
+    "mtime": 1798209440.404657,
+    "thumb_source_sha256": "edbe3c68582d18b01bf71d264420798c8330e25a2585af581abfe537d2aba648"
   },
   "R0008355.jpg": {
-    "processed_at": "2026-02-17T15:54:34.414608",
+    "processed_at": "2026-12-25T14:43:32.664608",
     "original_width": 2000,
     "skipped": true,
-    "mtime": 1769412980.1580112
+    "mtime": 1798209440.404657,
+    "thumb_source_sha256": "215204e051e05be6ec2c1f5711ae3221a33491c19b3d24ce65b5941148e1f146"
   },
   "R0008383.jpg": {
-    "processed_at": "2026-02-17T15:54:34.415160",
+    "processed_at": "2026-12-25T14:43:32.688592",
     "original_width": 2000,
     "skipped": true,
-    "mtime": 1769412980.1596153
+    "mtime": 1798209440.404657,
+    "thumb_source_sha256": "7edd0ddefb81449899c32be21136edd4b4339e2c6f961eacb1f4fda24e21e0bc"
   },
   "slide1.JPG": {
-    "processed_at": "2026-02-17T15:54:34.416731",
+    "processed_at": "2026-12-25T14:43:32.765762",
     "original_width": 2000,
     "skipped": true,
-    "mtime": 1769412980.3944075
+    "mtime": 1798209440.828657,
+    "thumb_source_sha256": "3b61838cbd57b13c160e92a784687f9b0c80142357500d3930816a29a7be4466"
   },
   "slide2.JPG": {
-    "processed_at": "2026-02-17T15:54:34.417175",
+    "processed_at": "2026-12-25T14:43:32.787279",
     "original_width": 2000,
     "skipped": true,
-    "mtime": 1769412980.4017587
+    "mtime": 1798209440.828657,
+    "thumb_source_sha256": "a41169e8efd202cbb5262f8916f52f1f215282f09b447995bf01db966bd4d644"
   },
   "slide3.JPG": {
-    "processed_at": "2026-02-17T15:54:34.417541",
+    "processed_at": "2026-12-25T14:43:32.809313",
     "original_width": 2000,
     "skipped": true,
-    "mtime": 1769412980.4026055
+    "mtime": 1798209440.828657,
+    "thumb_source_sha256": "9b869781eba14818260eeafef29d68e360210672cc3ffdfdd42cf1903006e0ee"
   },
   "slide4.JPG": {
-    "processed_at": "2026-02-17T15:54:34.418002",
+    "processed_at": "2026-12-25T14:43:32.834462",
     "original_width": 2000,
     "skipped": true,
-    "mtime": 1769412980.4050345
+    "mtime": 1798209440.8326569,
+    "thumb_source_sha256": "c1395308f3510ebd675cb94bd83c700fa5abb317d6e5b57b31354f58cf7d1ca2"
   },
   "slide5.JPG": {
-    "processed_at": "2026-02-17T15:54:34.418346",
+    "processed_at": "2026-12-25T14:43:32.862029",
     "original_width": 2000,
     "skipped": true,
-    "mtime": 1769412980.4062512
+    "mtime": 1798209440.8326569,
+    "thumb_source_sha256": "3e27519e5cbdafe6d6b91aace25b1539c416f5a5c6fa3f14e41e9d0e8efe1235"
   },
   "slide6.JPG": {
-    "processed_at": "2026-02-17T15:54:34.418666",
+    "processed_at": "2026-12-25T14:43:32.889114",
     "original_width": 2000,
     "skipped": true,
-    "mtime": 1769412980.407109
+    "mtime": 1798209440.8326569,
+    "thumb_source_sha256": "0509004c438700651ed8129a82fb01ab6347bd564246187c4abb7bfb0e801f3a"
   },
   "_DSF3879.jpg": {
-    "processed_at": "2026-02-17T15:54:34.415741",
+    "processed_at": "2026-12-25T14:43:32.712480",
     "original_width": 2000,
     "skipped": true,
-    "mtime": 1769412980.1604674
+    "mtime": 1798209440.404657,
+    "thumb_source_sha256": "f76db5d1570f18eec0d75e8b933763db44a93658ae00569a3fbcc705628658b9"
   },
   "R0001335.JPG": {
-    "processed_at": "2026-02-17T15:55:43.939770",
-    "original_width": 6000,
-    "original_size_mb": 9.99,
-    "new_size_mb": 0.47,
-    "mtime": 1771311343.9396334
+    "processed_at": "2026-12-25T14:43:32.399407",
+    "original_width": 2000,
+    "skipped": true,
+    "mtime": 1798209440.3964145,
+    "thumb_source_sha256": "520e252847e52700e921451fc2e00ed7682ec64ecbf7c431571f70c82b9873e4"
   },
   "R0001353.JPG": {
-    "processed_at": "2026-02-17T15:55:44.225272",
-    "original_width": 6000,
-    "original_size_mb": 10.29,
-    "new_size_mb": 0.43,
-    "mtime": 1771311344.2250957
+    "processed_at": "2026-12-25T14:43:32.431729",
+    "original_width": 2000,
+    "skipped": true,
+    "mtime": 1798209440.3964145,
+    "thumb_source_sha256": "c0827cff871a2214ef90f11eba952831c1a86c2b251bb3452e434e71810fcdac"
   },
   "R0001360.JPG": {
-    "processed_at": "2026-02-17T15:55:44.511125",
-    "original_width": 6000,
-    "original_size_mb": 10.44,
-    "new_size_mb": 0.38,
-    "mtime": 1771311344.5109692
+    "processed_at": "2026-12-25T14:43:32.456287",
+    "original_width": 2000,
+    "skipped": true,
+    "mtime": 1798209440.3964145,
+    "thumb_source_sha256": "7fd5e114e87bedc92ed7c43c770a79e6ee7321c403ac1ad5b28e6c8f12820f74"
   }
 }

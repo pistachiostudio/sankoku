@@ -27,7 +27,7 @@ Windows / Linux・macOS でターゲット名が違う。OS に合わせて選�
 | スライド画像のリサイズ | `make resize-images-win` | `make resize-images` |
 
 - 必要なもの: `make`、Node.js（`generate-*.js` 用）、Python 3 + Pillow（`resize-images` のときだけ。`py -3 -m pip install Pillow`）。
-- `generate` は `make build` / `make serve` の起動時に**1回だけ**走る。`serve` 中に元データを編集したら、別途 `make generate` を実行する。
+- `generate` は `make build` / `make serve` の起動時に**1回だけ**走る。失敗するとビルドも止まる。`serve` 中に元データを編集したら、別途 `make generate` を実行する。
 - CI（`.github/workflows/pages.yml`）は Linux で `make setup && make build` を実行して `dist/` を公開する。
 - このリポジトリにテストはない。変更の検証は「ビルドが通る」「生成 JSON が意図どおり更新される」「開発サーバーで表示を確認する」で行う。
   - プレビュー用に `.claude/launch.json` の `sankoku-serve`（`make serve-win`、ポート 8080）が使える。
@@ -44,6 +44,7 @@ Windows / Linux・macOS でターゲット名が違う。OS に合わせて選�
 ├── generate-slides-list.js static/slides/   → static/slides/slides.json
 ├── generate-logs.js       activity_logs/    → static/data/activity_logs.json
 ├── resize-images.py       スライド画像の最適化
+├── slides-originals/      スライドの元画像のバックアップ（公開しないので static/ の外に置く）
 └── static/                そのまま dist/ にコピーされる
     ├── css/               theme-vars.css（色）/ style.css / style_vhs.css / log-viewer.css / dot/
     ├── js/                gallery.js（スライド）/ log-viewer.js（山行ログ）/ ridge.js（3D山稜）/ t.js（タイピング演出）
@@ -51,7 +52,7 @@ Windows / Linux・macOS でターゲット名が違う。OS に合わせて選�
     ├── climb_game.html    ミニゲーム
     ├── bio/*.html         メンバー個別ページ
     ├── data/              info.json, activity_logs.json（生成）と activity_logs/（元データ）
-    └── slides/            トップのスライド画像。originals/ に元画像のバックアップ
+    └── slides/            トップのスライド画像。thumbs/ は一覧用の縮小版（resize-images.py が生成）
 ```
 
 ### VSS の注意点
@@ -89,7 +90,7 @@ event_area: 地域             # 任意
 
 - `---` ブロックを複数書くと複数イベントを並べて表示する。1つ目のブロックにラベル（`title`）を置き、以降のブロックには `event_*` だけを書く。
 - 値は**1行の `key: value` のみ**。改行や `:` を含む値は扱えない（パーサーが正規表現 `^(\w+):\s*(.*)$` で読むため）。
-- `event_date` が過去のイベントは表示側（`layouts/default.html`）でカウントダウンから自動的に外れる。有効なイベントがゼロでも、バナーのラベルと本文は表示され、カウントダウン部分だけが空になる（過去のイベントを消し忘れても壊れないが、次のイベントを入れ忘れるとカウントダウンが出ない）。`TBD` は「--」表示で、他に表示できるイベントがないときだけ出る。
+- `event_date` が過去のイベントは表示側（`layouts/default.html`）でカウントダウンから自動的に外れる。イベント当日は「TODAY!」と表示し、翌日に外れる。有効なイベントがゼロのときは `TBD` と同じ「--」表示になる。`TBD` は「--」表示で、他に表示できるイベントがないときだけ出る。
 - ファイル末尾の `<!-- ... -->` は操作メモ。生成時に除去されるので消さなくてよい。
 - 更新後: `make generate` → `static/data/info.json` の `events` を確認。
 - 別ルート: GitHub の Issue フォーム「Missionバナー更新」（ラベル `mission-update`）を作ると、`update-mission.yml` が書き込み権限のあるコラボレーターの Issue だけを処理して `INFO-message.md` に新イベントを**追記**し、デプロイまで行う。Issue のタイトルが山名になる。エージェントがローカルで作業するときは `INFO-message.md` を直接編集する方が確実。
@@ -117,7 +118,7 @@ photos: []
 ### スライド画像を追加する
 
 1. `static/slides/` に JPG / PNG を置く。
-2. `make resize-images-win`（または `make resize-images`）。横幅 2000px・JPEG 品質 85% に縮小し、元画像を `static/slides/originals/` にバックアップ、処理済みを `static/slides/.processed_images.json` に記録する（処理済みは再処理しない）。
+2. `make resize-images-win`（または `make resize-images`）。横幅 2000px・JPEG 品質 85% に縮小し、元画像を `slides-originals/` にバックアップ、一覧用の縮小版（横幅 500px）を `static/slides/thumbs/` に作成、処理済みを `static/slides/.processed_images.json` に記録する（処理済みは再処理しない）。
 3. `make generate` で `slides.json` を更新。
 
 ### メンバー個別ページを追加する
