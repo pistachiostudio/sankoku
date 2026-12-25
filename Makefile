@@ -34,13 +34,14 @@ setup-win: clean
 	unzip -o vss_windows_amd64.zip vss.exe
 
 # ビルド前処理（info.json / slides.json / activity_logs.json 等を生成）
+# 失敗したらここで止める（古いデータのまま公開しないため）
 generate:
 	@echo "Generating info banner..."
-	@node generate-info.js || echo "Warning: Node.js not found, skipping info generation"
+	@node generate-info.js
 	@echo "Generating slides list..."
-	@node generate-slides-list.js || echo "Warning: Node.js not found, skipping slides list generation"
+	@node generate-slides-list.js
 	@echo "Generating logs..."
-	@node generate-logs.js || echo "Warning: Node.js not found, skipping logs generation"
+	@node generate-logs.js
 
 # v2026.10.1 から vss build が dist/.gitignore（中身は `*`）を作る。
 # Pages のアーティファクトに入って公開されないよう消しておく

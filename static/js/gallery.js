@@ -41,7 +41,13 @@
           galleryItem.className = 'gallery-item';
 
           const thumbnail = document.createElement('img');
-          thumbnail.src = 'slides/' + filename;
+          // 一覧には縮小版を使う。縮小版がまだ無い写真は元の画像で表示する
+          thumbnail.loading = 'lazy';
+          thumbnail.decoding = 'async';
+          thumbnail.addEventListener('error', function() {
+            thumbnail.src = 'slides/' + filename;
+          }, { once: true });
+          thumbnail.src = 'slides/thumbs/' + filename;
           thumbnail.alt = filename;
           thumbnail.className = 'gallery-thumbnail';
 
